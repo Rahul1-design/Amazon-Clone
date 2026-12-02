@@ -14,6 +14,7 @@ export default function useSupabase() {
   };
   const [products, setProducts] = useState<Product[]>([]);
   const [filter, setFilter] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(false);
 
   const getDataFromSupabase = async () => {
     const { data, error } = await supabase.from("products").select("*");
@@ -27,28 +28,30 @@ export default function useSupabase() {
   };
 
   const getFilteredData = async (query: string) => {
-    const searchQuery = query.trim();
-    if (!searchQuery) {
-      return;
+    setLoading(true);
+    try {
+      const searchQuery = query.trim();
+      if (!searchQuery) {
+        setFilter([]);
+        return;
+      }
+      const term = `%${searchQuery}%`;
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .or(
+          `title.ilike.${term},description.ilike.${term},category.ilike.${term}`,
+        );
+      if (error || !data) {
+        console.log(error);
+        setFilter([]);
+        return;
+      }
+      setFilter(data);
+      console.log(data);
+    } finally {
+      setLoading(false);
     }
-    const term = `%${searchQuery}%`;
-    const { data, error } = await supabase
-      .from("products")
-      .select("*")
-      .or(
-        `title.ilike.${term},description.ilike.${term},category.ilike.${term}`,
-      );
-    if (error) {
-      console.log(error);
-      return;
-    }
-    if (!data || data.length === 0) {
-      console.log(`No matching products for "${searchQuery}"`);
-      setFilter([]);
-      return;
-    }
-    setFilter(data);
-    console.log(data);
   };
-  return { products, getDataFromSupabase, filter, getFilteredData };
+  return { products, getDataFromSupabase, filter, getFilteredData, loading };
 }
