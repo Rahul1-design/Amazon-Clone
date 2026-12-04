@@ -1,28 +1,14 @@
 import { Product } from "@/app/types/Product";
 import Image from "next/image";
 import React from "react";
-import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
-
-const renderStars = (rating: number) => {
-  const stars = [];
-  for (let i = 1; i <= 5; i++) {
-    if (rating >= i) {
-      stars.push(<FaStar key={i} className="text-[#ffa41c]" />);
-    } else if (rating >= i - 0.5) {
-      stars.push(<FaStarHalfAlt key={i} className="text-[#ffa41c]" />);
-    } else {
-      stars.push(<FaRegStar key={i} className="text-[#ffa41c]" />);
-    }
-  }
-  return stars;
-};
+import Rating from "./shared/Rating";
 
 const SearchResult = ({ filter }: { filter: Product }) => {
   return (
     <div className="bg-white border-b border-gray-200 px-4 py-5 hover:shadow-md transition-shadow">
       <div className="flex gap-6 max-md:flex-col">
         {/* Image */}
-        <div className="shrink-0 w-[220px] max-md:w-full flex justify-center">
+        <div className="shrink-0 w-[220px]  max-md:w-full flex justify-center">
           <Image
             src={filter.image}
             alt={filter.title}
@@ -41,7 +27,7 @@ const SearchResult = ({ filter }: { filter: Product }) => {
           {/* Rating */}
           <div className="flex items-center gap-2 mt-1.5">
             <div className="flex items-center gap-0.5 text-sm">
-              {renderStars(filter.rating_rate)}
+              <Rating rating={filter.rating_rate} />
             </div>
             <span className="text-sm text-[#007185] hover:text-[#c45500] cursor-pointer">
               {filter.rating_count.toLocaleString()}
@@ -50,11 +36,11 @@ const SearchResult = ({ filter }: { filter: Product }) => {
 
           {/* Price */}
           <div className="mt-2 flex items-start text-[#0f1111]">
-            <span className="text-sm mt-1">$</span>
-            <span className="text-2xl font-medium">
+            <span className="text-sm mt-1 font-semibold">$</span>
+            <span className="text-2xl  font-semibold">
               {Math.floor(filter.price)}
             </span>
-            <span className="text-sm mt-1">
+            <span className="text-sm font-semibold mt-1">
               {(filter.price % 1).toFixed(2).slice(1)}
             </span>
           </div>
