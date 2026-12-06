@@ -15,6 +15,7 @@ export default function useSupabase() {
   const [products, setProducts] = useState<Product[]>([]);
   const [filter, setFilter] = useState<Product[]>([]);
   const [loading, setLoading] = useState(false);
+  const [singleProduct, setsingleProduct] = useState<Product>();
 
   const getDataFromSupabase = async () => {
     const { data, error } = await supabase.from("products").select("*");
@@ -53,5 +54,28 @@ export default function useSupabase() {
       setLoading(false);
     }
   };
-  return { products, getDataFromSupabase, filter, getFilteredData, loading };
+  const getSingleProduct = async (id: number) => {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .eq("id", id)
+      .single();
+    if (error) {
+      console.log("Error fetching prodct", error);
+    }
+    if (data) {
+      setsingleProduct(data);
+    }
+    setLoading(false);
+  };
+  return {
+    products,
+    getDataFromSupabase,
+    filter,
+    getFilteredData,
+    loading,
+    singleProduct,
+    getSingleProduct,
+  };
 }

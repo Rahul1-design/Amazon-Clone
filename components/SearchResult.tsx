@@ -2,11 +2,16 @@ import { Product } from "@/app/types/Product";
 import Image from "next/image";
 import React from "react";
 import Rating from "./shared/Rating";
+import { useRouter } from "next/navigation";
 
 const SearchResult = ({ filter }: { filter: Product }) => {
+  const router = useRouter();
+  const openPage = () => {
+    return router.push(`/product/${filter.id}`);
+  };
   return (
     <div className="bg-white border-b border-gray-200 px-4 py-5 hover:shadow-md transition-shadow">
-      <div className="flex gap-6 max-md:flex-col">
+      <div className="flex gap-6 max-md:flex-col" onClick={openPage}>
         {/* Image */}
         <div className="shrink-0 w-[220px]  max-md:w-full flex justify-center">
           <Image
