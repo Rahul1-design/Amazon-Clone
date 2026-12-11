@@ -1,3 +1,9 @@
+import FallingLeaves from "@/components/FallingLeaves";
+
 export default function Home() {
-  return <div>Lets build Amazon 2.0</div>;
+  return (
+    <div>
+      <div>Lets build Amazon 2.0</div>
+    </div>
+  );
 }
